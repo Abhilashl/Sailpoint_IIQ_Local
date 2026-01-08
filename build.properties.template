@@ -1,0 +1,109 @@
+#==============================================================================
+# SailPoint SSD Build Properties Template
+# Copy this file to build.properties and update with your environment settings
+#==============================================================================
+
+#required properties
+IIQVersion=8.3
+IIQPatchLevel=
+
+# accelerator pack related properties
+deployAcceleratorPack=false
+acceleratorPackVersion=8.3
+
+#application server iiq home
+customer=YourCompanyName
+jdk.home.1.6=C:/Program Files/Java/jdk-17
+runCustomScripts=false
+includeCustomJar=true
+buildConnectors=false
+
+#Build Subset using includefiles.properties
+buildSubset=false
+
+#dev properties
+#make sure any app server specific env variables,like CATALINA_HOME for tomcat, are set on your system
+IIQHome=C:/Program Files/Apache Software Foundation/Tomcat 9.0/webapps/identityiq
+application.server.host=localhost
+application.server.port=9099
+application.server.start=C:/Program Files/Apache Software Foundation/Tomcat 9.0/bin/startup.bat
+application.server.stop=C:/Program Files/Apache Software Foundation/Tomcat 9.0/bin/shutdown.bat
+
+# Database configuration - UPDATE THESE VALUES
+db.url=jdbc:mysql://localhost:3306/identityiq?useServerPrepStmts=true&tinyInt1isBit=true&useUnicode=true&characterEncoding=utf8&useSSL=false
+db.userid=YOUR_DB_USERNAME
+db.password=YOUR_DB_PASSWORD
+db.driver=com.mysql.jdbc.Driver
+iiq.path=/iiq/login.jsf
+db.type=mysql
+db.name=identityiq
+plugin.db.name=identityiqPlugin
+
+# Database user credentials (for create/drop scripts)
+db.userName=ssbuser
+db.userPassword=ssbpass
+plugin.db.userName=plugindbuser
+plugin.db.userPassword=plugindbuserpass
+
+# SQL Server specific (if using SQL Server)
+db.sqlserver.loginName=sqlLoginName
+plugin.db.sqlserver.loginName=plugindbuser
+db.sqlserver.checkpolicy=off
+
+# DB2 specific (if using DB2)
+db.db2.databaseName=db2dbName
+db.db2.bufferpool=db2bufferpool
+db.db2.tableSpaceName=db2tableSpaceName
+
+# Oracle specific (if using Oracle)
+db.oracle.createUser=true
+db.oracle.createTableSpace=true
+db.oracle.tableSpaceName=ssbtest
+db.oracle.tableSpacePath=/home/oracle/app/oracle/oradata/ssbtest.dbf
+db.oracle.useFastDropScript=false
+
+installJavaMelody=true
+override.safety.prompts=false
+installDate=4/25/12 14:48:58 PM CDT
+
+#tomcat properties
+manager.url=http://localhost:9099/manager/text
+manager.login=YOUR_TOMCAT_MANAGER_USERNAME
+manager.pw=YOUR_TOMCAT_MANAGER_PASSWORD
+tomcat.home=C:/Program Files/Apache Software Foundation/Tomcat 9.0
+
+# Module flags
+usingLcm=false
+usingRapidSetup=false
+usingPAM=false
+usingFAM=false
+usingCAM=false
+usingAI=false
+usingDbSchemaExtensions=false
+
+# Console credentials for import operations
+console_user=spadmin
+console_pass=1:p+qvPBo4Rig8PYlNWbr3Zg==
+
+updateLog4jLoggers=false
+
+# Deploy SSF and Tools
+deployPluginImporter=true
+deploySSF=false
+
+# SSF Tools
+deployGenericImporter=true
+deployReportExtractor=true
+deployCorrelationMigrator=true
+deployWorkgroupMigrator=true
+deployEmailTemplateEditor=false
+deployEnhancedEmailNotifier=false
+deployPasswordExpirationReminder=false
+deployCertificationCloser=true
+deployMockIntegrationExecutor=true
+
+# Testing Tools
+deploySSTUnitTester=false
+
+# Performance Tools
+deploySSPTools=true
